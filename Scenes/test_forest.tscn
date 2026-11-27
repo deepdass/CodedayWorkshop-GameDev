@@ -188,17 +188,23 @@ size = Vector3(2.0611572, 1, 2.2680664)
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_km8ws"]
 sky_top_color = Color(0.5635199, 0.39360002, 0.96, 1)
 sky_horizon_color = Color(0.53690004, 0.6799216, 0.91, 1)
+sun_angle_max = 110.0
 
-[sub_resource type="Sky" id="Sky_dhgqn"]
+[sub_resource type="Sky" id="Sky_3ujme"]
 sky_material = SubResource("ProceduralSkyMaterial_km8ws")
 
 [sub_resource type="Environment" id="Environment_igfsh"]
 background_mode = 2
-sky = SubResource("Sky_dhgqn")
+background_energy_multiplier = 0.1
+sky = SubResource("Sky_3ujme")
+ambient_light_sky_contribution = 0.1
 tonemap_mode = 2
 tonemap_exposure = 1.2
 ssil_enabled = true
 ssil_radius = 8.61
+fog_enabled = true
+fog_light_energy = 0.25
+fog_density = 0.003
 
 [sub_resource type="CompositorEffect" id="CompositorEffect_k8itn"]
 resource_local_to_scene = false
@@ -231,7 +237,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1316484370]
 handle_input_locally = false
-size = Vector2i(384, 216)
+size = Vector2i(640, 360)
 render_target_update_mode = 4
 
 [node name="World" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=913012999]
@@ -243,73 +249,46 @@ script = ExtResource("1_kf6xg")
 [node name="Player" parent="SubViewportContainer/SubViewport/World" unique_id=1652226877 instance=ExtResource("2_3ujme")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.35188437, 0.20680189, 5.4593506)
 
-[node name="Skeleton3D" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Car/catbanana/Cat" parent_id_path=PackedInt32Array(1652226877, 580211, 88304319) index="0" unique_id=76307917]
-bones/0/position = Vector3(-6.7666595e-05, 0.39023006, -0.052428715)
-bones/1/rotation = Quaternion(0.15627885, 0.0014945621, 0.047689423, 0.98655987)
-bones/3/rotation = Quaternion(0.10045765, -0.00014196495, 0.033322014, 0.99438316)
-bones/5/rotation = Quaternion(-0.12574337, 0.4272114, 0.78526837, -0.4301542)
-bones/6/rotation = Quaternion(0.96849805, 0.028349632, -0.0058833165, -0.2473322)
-bones/7/rotation = Quaternion(0.102538496, 4.767511e-07, -6.759891e-07, 0.99472904)
-bones/9/rotation = Quaternion(0.10253885, -5.7675354e-08, -8.408137e-08, 0.994729)
-bones/11/rotation = Quaternion(0.20938973, 0.24574903, -0.6475436, 0.6902541)
-bones/12/rotation = Quaternion(0.048012495, -0.0059158206, -0.004007365, 0.9988212)
-bones/13/rotation = Quaternion(0.2215467, -0.23504351, 0.6869211, 0.6510077)
-bones/14/rotation = Quaternion(0.04801238, 0.005915727, 0.0040073604, 0.9988212)
+[node name="MovementComp" parent="SubViewportContainer/SubViewport/World/Player" index="0" unique_id=1360391585]
+IsMage = true
 
-[node name="Skeleton3D" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig" parent_id_path=PackedInt32Array(1652226877, 955432568, 711738988) index="0" unique_id=2073900832]
-bones/0/rotation = Quaternion(0, 0, 0, 1)
-bones/1/position = Vector3(0, 0.26847926, 0)
-bones/2/rotation = Quaternion(0, 0, 0, 1)
-bones/3/rotation = Quaternion(0, 0, 0, 1)
-bones/4/rotation = Quaternion(-0.55313534, -0.05678078, -0.6372435, 0.53360856)
-bones/5/rotation = Quaternion(2.716317e-08, -5.6171668e-08, -0.51552504, 0.8568745)
-bones/7/rotation = Quaternion(-0.3218274, -0.33693388, 0.15058321, 0.8719102)
-bones/8/rotation = Quaternion(0.00073666184, 0.00073665316, -0.7043974, 0.70980513)
-bones/9/rotation = Quaternion(-0.6115924, 0.07721741, 0.6127784, 0.4944643)
-bones/10/rotation = Quaternion(9.530415e-09, 5.4382138e-08, 0.5378938, 0.84301263)
-bones/12/rotation = Quaternion(-0.32077846, 0.31313786, -0.23272337, 0.8630676)
-bones/13/rotation = Quaternion(0.0023453159, 0.002762435, 0.70466715, 0.7095288)
-bones/14/rotation = Quaternion(-5.8060775e-11, -0.0313417, -1.8801205e-09, 0.99950874)
-bones/15/rotation = Quaternion(0.99038947, 0.08345833, 0.07814664, 0.07782366)
-bones/16/rotation = Quaternion(0.37060297, 6.277751e-08, -2.5662118e-07, 0.9287914)
-bones/17/rotation = Quaternion(-0.60869044, -0.20227839, 0.07229924, 0.763775)
-bones/18/rotation = Quaternion(-9.740644e-09, 0.92035496, -0.3910841, 7.8309014e-08)
-bones/19/rotation = Quaternion(0.99241704, -0.03278987, 0.030038832, 0.11459037)
-bones/20/rotation = Quaternion(0.41733444, -6.026851e-08, 2.9050204e-07, 0.908753)
-bones/21/rotation = Quaternion(-0.63569045, 0.11287664, -0.021273986, 0.7633505)
-bones/22/rotation = Quaternion(3.0359093e-08, 0.92035496, -0.3910841, -6.9533804e-08)
-bones/23/rotation = Quaternion(0.70710677, -2.2930195e-07, -4.6055188e-08, 0.70710677)
-bones/24/position = Vector3(0.1455708, 0.01871304, 0.1477308)
-bones/24/rotation = Quaternion(-0.70710677, -7.05285e-08, -7.052848e-08, 0.70710677)
-bones/25/rotation = Quaternion(9.65792e-09, 1.7795497e-09, 0.9857191, -0.16839801)
-bones/26/position = Vector3(-1.8755522e-08, 0.1536744, -3.72348e-09)
-bones/26/rotation = Quaternion(-1.0127301e-07, 0.39108405, 0.92035496, -3.35091e-08)
-bones/27/position = Vector3(6.1847163e-09, 0.11926801, -1.7349361e-09)
-bones/28/rotation = Quaternion(1, -2.33136e-09, 1.99777e-07, -1.34211e-15)
-bones/30/rotation = Quaternion(0.70710677, -3.8238483e-08, 1.4500895e-07, 0.70710677)
-bones/31/rotation = Quaternion(-0.70710677, -7.052848e-08, -7.05285e-08, 0.70710677)
-bones/32/rotation = Quaternion(-5.835892e-09, 6.438371e-10, 0.9948094, 0.10175604)
-bones/33/position = Vector3(-8.026717e-09, 0.1536744, -1.8067801e-15)
-bones/33/rotation = Quaternion(-1.0579601e-07, 0.39108405, 0.92035496, -2.5864297e-08)
-bones/35/rotation = Quaternion(1, 3.76526e-09, 1.94879e-07, 7.4505797e-09)
-bones/37/rotation = Quaternion(-0.70710677, -7.279509e-08, -7.279509e-08, 0.70710677)
-bones/38/position = Vector3(0.3750048, 0.5601284, -0.04149888)
-bones/38/rotation = Quaternion(0.794627, -1.2665987e-07, 0.6070979, -5.960464e-08)
-bones/39/rotation = Quaternion(-0.70710677, -7.279509e-08, -7.279509e-08, 0.70710677)
-bones/40/position = Vector3(-0.3678072, 0.5601284, 0.04301064)
-bones/40/rotation = Quaternion(0.7582527, 1.8253914e-07, -0.6519608, 1.1175877e-08)
+[node name="OmniLight3D3" type="OmniLight3D" parent="SubViewportContainer/SubViewport/World/Player/MovementComp" index="0" unique_id=922674983]
+transform = Transform3D(-1.07284414e-07, 0, 1, 0, 1, 0, -1, 0, -1.07284414e-07, 0.970325, -0.050067067, -1.347276)
+light_color = Color(0.50980395, 0.85882354, 0.92156863, 1)
+light_energy = 3.6
+omni_range = 7.579
+omni_attenuation = 1.25
 
-[node name="handslot_l" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="0" unique_id=1303946804]
-transform = Transform3D(4.5262277e-07, 0.26286337, 0.964833, 0.9999686, -0.007648587, 0.0020834762, 0.007927378, 0.9648026, -0.26285502, 0.3653478, 0.45116645, -0.012449765)
+[node name="Skeleton3D" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig" parent_id_path=PackedInt32Array(1652226877, 955432568, 716899890) index="0" unique_id=2015643628]
+bones/1/position = Vector3(0, 0.26818356, 0)
+bones/4/rotation = Quaternion(-0.5507387, -0.059864286, -0.6497525, 0.5205044)
+bones/5/rotation = Quaternion(3.4986943e-08, -5.223987e-08, -0.49305132, 0.8700003)
+bones/7/rotation = Quaternion(-0.31811666, -0.33448416, 0.14024442, 0.8759302)
+bones/8/rotation = Quaternion(0.001526699, 0.0015266926, -0.70147943, 0.7126864)
+bones/9/rotation = Quaternion(-0.6099749, 0.080203444, 0.6237478, 0.48211688)
+bones/10/rotation = Quaternion(1.1185873e-08, 7.420951e-08, 0.51634663, 0.8563796)
+bones/12/rotation = Quaternion(-0.317036, 0.30939862, -0.22217089, 0.8685625)
+bones/13/rotation = Quaternion(0.0043018283, 0.005066923, 0.7026186, 0.7115357)
+bones/15/rotation = Quaternion(0.9902986, 0.08348605, 0.07821635, 0.07887349)
+bones/16/rotation = Quaternion(0.37337607, 6.2725086e-08, -2.5775665e-07, 0.92768013)
+bones/17/rotation = Quaternion(-0.61014414, -0.20211996, 0.072798125, 0.76260877)
+bones/19/rotation = Quaternion(0.9923055, -0.03285533, 0.030011972, 0.115540616)
+bones/20/rotation = Quaternion(0.41979927, -6.036627e-08, 2.9254673e-07, 0.907617)
+bones/21/rotation = Quaternion(-0.637023, 0.1128331, -0.021508103, 0.76223874)
+bones/38/position = Vector3(0.3750048, 0.5530711, -0.04149888)
+bones/40/position = Vector3(-0.3678072, 0.5530711, 0.04301064)
 
-[node name="handslot_r" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="1" unique_id=1909478327]
-transform = Transform3D(0.0016393157, -0.1570263, -0.98759323, -0.9999762, -0.0068766577, -0.0005663435, -0.0067025595, 0.9875705, -0.15703392, -0.3531211, 0.45444676, 0.07763757)
+[node name="handslot_l" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="0" unique_id=1801387680]
+transform = Transform3D(-2.1229498e-06, 0.26286772, 0.9648318, 0.99986494, -0.015843865, 0.004318985, 0.016422026, 0.9647016, -0.26283205, 0.36524668, 0.4434727, -0.013577455)
 
-[node name="head" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="2" unique_id=691737407]
-transform = Transform3D(0.99972034, -1.4014464e-09, 0.023646567, 1.3934258e-09, 1, 3.5568737e-10, -0.023646567, -3.2263822e-10, 0.99972034, -3.0987815e-09, 0.8702288, 1.5031717e-16)
+[node name="handslot_r" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="1" unique_id=114764654]
+transform = Transform3D(0.003040508, -0.1629649, -0.98662734, -0.9999201, -0.012612581, -0.000998214, -0.012281472, 0.9865513, -0.16299045, -0.35324296, 0.4465532, 0.076521195)
 
-[node name="chest" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="3" unique_id=719697816]
-transform = Transform3D(0.9962748, -5.1496194e-09, 0.0862352, 5.1304365e-09, 1, 4.4407822e-10, -0.0862352, 2.4980018e-16, 0.9962748, -2.1021571e-09, 0.6766952, 1.0197243e-16)
+[node name="head" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="2" unique_id=1552400342]
+transform = Transform3D(0.99972034, -1.4014482e-09, 0.023646828, 1.3934276e-09, 1, 3.5568742e-10, -0.023646828, -3.2263786e-10, 0.99972034, -3.0987815e-09, 0.8699332, 8.827137e-16)
+
+[node name="chest" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="3" unique_id=682637587]
+transform = Transform3D(0.9962748, -5.1496194e-09, 0.08623545, 5.1304365e-09, 1, 4.4407827e-10, -0.08623545, 1.463736e-15, 0.9962748, -2.1021571e-09, 0.6763996, 5.994316e-16)
 
 [node name="Camera3D" parent="SubViewportContainer/SubViewport/World/Player/CameraPivot" parent_id_path=PackedInt32Array(1652226877, 487482208) index="0" unique_id=1096391987]
 far = 100000.0
@@ -469,41 +448,113 @@ transform = Transform3D(0.043561596, 0, -2.220446e-16, 0, 1, 0, 2.220446e-16, 0,
 cast_shadow = 0
 multimesh = SubResource("MultiMesh_72hat")
 
+[node name="water" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=65907886 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 85.767715, -0.09200835, 53.91232)
+
+[node name="water2" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=289646120 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 75.767715, -0.09200835, 53.91232)
+
+[node name="water3" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1580024958 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 85.767715, -0.09200835, 63.91232)
+
+[node name="water4" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=71396207 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 75.767715, -0.09200835, 63.91232)
+
+[node name="water5" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1483344660 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 85.767715, -0.09200835, 73.91232)
+
+[node name="water6" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1399762286 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 75.767715, -0.09200835, 73.91232)
+
+[node name="water7" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=343501564 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.767715, -0.09200835, 53.91232)
+
+[node name="water8" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=337522222 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.767715, -0.09200835, 53.91232)
+
+[node name="water9" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=518779433 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.767715, -0.09200835, 63.91232)
+
+[node name="water10" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=245205465 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.767715, -0.09200835, 63.91232)
+
+[node name="water11" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1136975968 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.767715, -0.09200835, 73.912315)
+
+[node name="water12" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=142374156 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.767715, -0.09200835, 73.912315)
+
 [node name="GreenLand" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1642437405 instance=ExtResource("5_8uvyf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.76771, -0.09200835, 53.91232)
-
-[node name="water" parent="SubViewportContainer/SubViewport/World/Landscape/GreenLand" unique_id=65907886 instance=ExtResource("6_dul40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.999996)
-
-[node name="water2" parent="SubViewportContainer/SubViewport/World/Landscape/GreenLand" unique_id=289646120 instance=ExtResource("6_dul40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.999996)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115.76771, -0.09200835, 53.91232)
 
 [node name="GreenLand2" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=2121822027 instance=ExtResource("5_8uvyf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.76771, -0.09200835, 63.91232)
-
-[node name="water" parent="SubViewportContainer/SubViewport/World/Landscape/GreenLand2" unique_id=1580024958 instance=ExtResource("6_dul40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.999996)
-
-[node name="water2" parent="SubViewportContainer/SubViewport/World/Landscape/GreenLand2" unique_id=71396207 instance=ExtResource("6_dul40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.999996)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115.76771, -0.09200835, 63.91232)
 
 [node name="GreenLand3" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1270545125 instance=ExtResource("5_8uvyf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.76771, -0.09200835, 73.912315)
-
-[node name="water" parent="SubViewportContainer/SubViewport/World/Landscape/GreenLand3" unique_id=1483344660 instance=ExtResource("6_dul40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.999996)
-
-[node name="water2" parent="SubViewportContainer/SubViewport/World/Landscape/GreenLand3" unique_id=1399762286 instance=ExtResource("6_dul40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.999996)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115.76771, -0.09200835, 73.912315)
 
 [node name="GreenLand4" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=45546618 instance=ExtResource("5_8uvyf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.76771, -0.09200835, 53.91232)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 125.76771, -0.09200835, 53.91232)
 
 [node name="GreenLand5" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=622548331 instance=ExtResource("5_8uvyf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.76771, -0.09200835, 63.91232)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 125.76771, -0.09200835, 63.91232)
 
 [node name="GreenLand6" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=121405112 instance=ExtResource("5_8uvyf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.76771, -0.09200835, 73.912315)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 125.76771, -0.09200835, 73.912315)
+
+[node name="water13" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=194596352 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 85.767715, -0.09200835, 83.91232)
+
+[node name="water14" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1648913862 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 75.767715, -0.09200835, 83.91232)
+
+[node name="water15" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1429613553 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 85.76772, -0.09200835, 93.91232)
+
+[node name="water16" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=144960558 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 75.76772, -0.09200835, 93.91232)
+
+[node name="water17" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1248952991 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 85.76772, -0.09200835, 103.91232)
+
+[node name="water18" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1679708354 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 75.76772, -0.09200835, 103.91232)
+
+[node name="water19" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=565629199 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.767715, -0.09200835, 83.912315)
+
+[node name="water20" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=342876922 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.767715, -0.09200835, 83.912315)
+
+[node name="water21" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1045944764 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.76772, -0.09200835, 93.912315)
+
+[node name="water22" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1417852433 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.76772, -0.09200835, 93.912315)
+
+[node name="water23" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=641594737 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 105.76772, -0.09200835, 103.912315)
+
+[node name="water24" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1915820471 instance=ExtResource("6_dul40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 95.76772, -0.09200835, 103.912315)
+
+[node name="GreenLand7" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=631086191 instance=ExtResource("5_8uvyf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115.76771, -0.09200835, 83.912315)
+
+[node name="GreenLand8" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=402143632 instance=ExtResource("5_8uvyf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115.767715, -0.09200835, 93.912315)
+
+[node name="GreenLand9" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=291373674 instance=ExtResource("5_8uvyf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 115.767715, -0.09200835, 103.912315)
+
+[node name="GreenLand10" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1669450017 instance=ExtResource("5_8uvyf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 125.76771, -0.09200835, 83.912315)
+
+[node name="GreenLand11" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=1432870342 instance=ExtResource("5_8uvyf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 125.767715, -0.09200835, 93.912315)
+
+[node name="GreenLand12" parent="SubViewportContainer/SubViewport/World/Landscape" unique_id=942217670 instance=ExtResource("5_8uvyf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 125.767715, -0.09200835, 103.912315)
 
 [node name="Env" type="Node3D" parent="SubViewportContainer/SubViewport/World" unique_id=1664340564]
 
@@ -609,6 +660,21 @@ transform = Transform3D(-0.45663217, 0, -0.8896556, 0, 1, 0, 0.8896556, 0, -0.45
 
 [node name="tree_5" parent="SubViewportContainer/SubViewport/World/TEST/Trees2" unique_id=496004065 instance=ExtResource("8_qylsb")]
 transform = Transform3D(-0.2075944, 0, -1.2681205, 0, 1.285, 0, 1.2681205, 0, -0.2075944, -2.214951, 0, -6.01136)
+
+[node name="tree_6" parent="SubViewportContainer/SubViewport/World/TEST/Trees2" unique_id=776213801 instance=ExtResource("7_kbra6")]
+transform = Transform3D(-0.31998467, 0, -0.94742274, 0, 1, 0, 0.94742274, 0, -0.31998467, 97.658806, 0, 5.6496353)
+
+[node name="tree_7" parent="SubViewportContainer/SubViewport/World/TEST/Trees2" unique_id=1941921130 instance=ExtResource("7_kbra6")]
+transform = Transform3D(0.9324122, 0, -0.3613967, 0, 1, 0, 0.3613967, 0, 0.9324122, 73.87318, 0, 4.119568)
+
+[node name="tree_8" parent="SubViewportContainer/SubViewport/World/TEST/Trees2" unique_id=1172398707 instance=ExtResource("7_kbra6")]
+transform = Transform3D(0.9324122, 0, -0.3613967, 0, 1, 0, 0.3613967, 0, 0.9324122, 86.97913, 0, 19.35585)
+
+[node name="tree_9" parent="SubViewportContainer/SubViewport/World/TEST/Trees2" unique_id=839514477 instance=ExtResource("7_kbra6")]
+transform = Transform3D(-0.45663217, 0, -0.8896556, 0, 1, 0, 0.8896556, 0, -0.45663217, 108.69218, 0, 14.453896)
+
+[node name="tree_10" parent="SubViewportContainer/SubViewport/World/TEST/Trees2" unique_id=1613147703 instance=ExtResource("8_qylsb")]
+transform = Transform3D(-0.2075944, 0, -1.2681205, 0, 1.285, 0, 1.2681205, 0, -0.2075944, 91.269585, 0, 0.10412598)
 
 [node name="Rock4" parent="SubViewportContainer/SubViewport/World/TEST" unique_id=1546632765 instance=ExtResource("9_nlkni")]
 transform = Transform3D(-0.09139454, 0.6009481, 0.7940458, 0.3075918, -0.7413541, 0.5964739, 0.9471191, 0.29875645, -0.1170908, 10.061528, -0.78558123, 68.920105)
@@ -779,10 +845,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0652971, 1.757101, 66.1736
 light_color = Color(0.50980395, 0.85882354, 0.92156863, 1)
 light_energy = 3.6
 
+[node name="Rock7" parent="SubViewportContainer/SubViewport/World/TEST" unique_id=1638119708 instance=ExtResource("9_nlkni")]
+transform = Transform3D(-0.09139454, 0.6009481, 0.7940458, 0.3075918, -0.7413541, 0.5964739, 0.9471191, 0.29875645, -0.1170908, 103.54606, -0.78558123, 75.03559)
+
+[node name="Rock8" parent="SubViewportContainer/SubViewport/World/TEST" unique_id=1300442017 instance=ExtResource("9_nlkni")]
+transform = Transform3D(0.21792626, -0.46445116, 0.51226753, -0.6510963, -0.31867823, -0.011945914, 0.23282322, -0.4564582, -0.5128977, 99.262634, -0.7855815, 76.802284)
+
+[node name="Rock9" parent="SubViewportContainer/SubViewport/World/TEST" unique_id=1982835931 instance=ExtResource("9_nlkni")]
+transform = Transform3D(0.060049064, -0.41357064, 1.2626374, 1.3152832, 0.19729735, 0.0020709964, -0.18794847, 1.2485726, 0.41790244, 105.612686, -0.99181044, 59.330776)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="SubViewportContainer/SubViewport/World/TEST" unique_id=1963020408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.419235, 1.757101, 72.28915)
+light_color = Color(0.50980395, 0.85882354, 0.92156863, 1)
+light_energy = 3.6
+omni_range = 7.579
+omni_attenuation = 1.25
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=789140690]
-transform = Transform3D(0.1656671, 0.5553553, -0.8149447, 8.3013745e-08, 0.8263636, 0.5631369, 0.98618174, -0.09329332, 0.13690121, 0, 14.548841, 0)
-light_color = Color(1, 0.685, 0.37, 1)
-light_energy = 1.2
+transform = Transform3D(-0.7033948, 0.400554, -0.58719015, 0, 0.82609826, 0.5635261, 0.7107994, 0.39638132, -0.5810732, 0, 14.548841, 0)
+light_color = Color(0.77, 0.7347083, 0.73149997, 1)
+light_energy = 0.1
 shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_pancake_size = 400.0
