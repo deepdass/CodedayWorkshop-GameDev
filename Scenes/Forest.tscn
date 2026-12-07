@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://u1nuoyclw43e"]
 
-[ext_resource type="PackedScene" uid="uid://bsxymvugw76wy" path="res://Scenes/Env/Rain.tscn" id="1_2ifor"]
+[ext_resource type="Material" uid="uid://c3ev2xmxjpya" path="res://Weather/Rain/personal_realish_rain_particle_process_material.tres" id="1_6m4iw"]
+[ext_resource type="Script" uid="uid://b88wwhv02cd3y" path="res://Scripts/kill_zone.gd" id="1_hsl1u"]
 [ext_resource type="Script" uid="uid://s2kfhudsm338" path="res://Scripts/manager.gd" id="1_pw6c3"]
+[ext_resource type="RibbonTrailMesh" uid="uid://8f4uu1y7laye" path="res://Weather/Rain/realish_rain_particle_process_material.tres" id="2_gidt0"]
 [ext_resource type="PackedScene" uid="uid://dmq1ibgfh7bvh" path="res://UI/PlayerHud.tscn" id="2_qsy24"]
 [ext_resource type="ArrayMesh" uid="uid://cmj5tvjjvysjm" path="res://Assets/Meshes/grassTall_plane_mesh.res" id="3_djgpu"]
 [ext_resource type="PackedScene" uid="uid://br1ogaxeo4ppc" path="res://Scenes/Env/tree1.tscn" id="4_j3sk6"]
@@ -20,8 +22,34 @@
 [ext_resource type="PackedScene" uid="uid://cqjkyry35kkqa" path="res://Scenes/Env/cloud.tscn" id="16_pw6c3"]
 [ext_resource type="PackedScene" uid="uid://br483nydnq3u5" path="res://_Gate/Gate.tscn" id="19_j8t0e"]
 [ext_resource type="PackedScene" uid="uid://pvig1l7m2h6q" path="res://_Target/Target.tscn" id="20_08kc0"]
+[ext_resource type="Material" uid="uid://bpijh02nej7a" path="res://Weather/Rain/personal_cartoon_rain_particle_process_material.tres" id="21_2ifor"]
 [ext_resource type="PackedScene" uid="uid://bg1418yi6au5e" path="res://_Coin/coin.tscn" id="21_qsy24"]
 [ext_resource type="PackedScene" uid="uid://cfhx6ynl7juxl" path="res://Scenes/Env/Tiles/deepwater.tscn" id="22_2ifor"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gidt0"]
+size = Vector3(215.55713, 4.546814, 179.53595)
+
+[sub_resource type="Curve" id="Curve_7fatd"]
+_data = [Vector2(0, 0.209091), 0.0, 0.0, 0, 0, Vector2(0.0862069, 0.554545), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhd3f"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_gidt0"]
+material = SubResource("StandardMaterial3D_bhd3f")
+size = 0.2
+sections = 4
+section_length = 0.1
+curve = SubResource("Curve_7fatd")
 
 [sub_resource type="MultiMesh" id="MultiMesh_twefy"]
 transform_format = 1
@@ -135,7 +163,7 @@ subdivide_depth = 3
 orientation = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bjqgx"]
-size = Vector3(400, 1, 400)
+size = Vector3(215.55713, 1, 179.53595)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_djgpu"]
 albedo_color = Color(0, 0.8156863, 0.8352941, 1)
@@ -196,8 +224,12 @@ render_target_update_mode = 4
 [node name="World" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=913012999]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="Rain" parent="SubViewportContainer/SubViewport/World" unique_id=61931956 instance=ExtResource("1_2ifor")]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 8, 0)
+[node name="KillZone" type="Area3D" parent="SubViewportContainer/SubViewport/World" unique_id=977726783]
+script = ExtResource("1_hsl1u")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/World/KillZone" unique_id=826323301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.32837, -68.48416, 2.633208)
+shape = SubResource("BoxShape3D_gidt0")
 
 [node name="Manager" type="Node" parent="SubViewportContainer/SubViewport/World" unique_id=1582070962]
 script = ExtResource("1_pw6c3")
@@ -208,39 +240,63 @@ visible = false
 [node name="Player" parent="SubViewportContainer/SubViewport/World" unique_id=1652226877 instance=ExtResource("15_cjp06")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MovementComp" parent="SubViewportContainer/SubViewport/World/Player" index="0" unique_id=1360391585]
+[node name="MovementComp" parent="SubViewportContainer/SubViewport/World/Player" index="0" unique_id=1360391585 groups=["Player"]]
 IsMage = true
 
 [node name="Skeleton3D" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig" parent_id_path=PackedInt32Array(1652226877, 955432568, 716899890) index="0" unique_id=2015643628]
-bones/1/position = Vector3(0, 0.28144947, 0)
-bones/4/rotation = Quaternion(-0.55964535, -0.060665384, -0.6435798, 0.51857686)
-bones/5/rotation = Quaternion(1.7841225e-08, -4.3144286e-08, -0.4956941, 0.86849725)
-bones/7/rotation = Quaternion(-0.3211526, -0.3260584, 0.14617258, 0.8770294)
-bones/8/rotation = Quaternion(6.453583e-05, 6.453809e-05, -0.70686984, 0.7073437)
-bones/9/rotation = Quaternion(-0.6179818, 0.08054063, 0.6176963, 0.47964886)
-bones/10/rotation = Quaternion(2.9702374e-08, 4.750409e-08, 0.51886994, 0.8548533)
-bones/12/rotation = Quaternion(-0.31938598, 0.3010925, -0.22769156, 0.8691907)
-bones/13/rotation = Quaternion(0.00018125476, 0.00021348894, 0.70691884, 0.7072946)
-bones/15/rotation = Quaternion(0.99365824, 0.08361785, 0.073765054, 0.014495504)
-bones/16/rotation = Quaternion(0.2048866, 6.408605e-08, -1.3478098e-07, 0.97878575)
-bones/17/rotation = Quaternion(-0.52239114, -0.20922741, 0.045055203, 0.8254099)
-bones/19/rotation = Quaternion(0.99716204, -0.029595945, 0.03146192, 0.06166305)
-bones/20/rotation = Quaternion(0.28073138, -6.370861e-08, 1.9567548e-07, 0.95978636)
-bones/21/rotation = Quaternion(-0.5626121, 0.11447052, -0.009184246, 0.8187061)
-bones/38/position = Vector3(0.3750048, 0.5671076, -0.04149888)
-bones/40/position = Vector3(-0.3678072, 0.5671076, 0.04301064)
+bones/1/position = Vector3(0, 0.2755504, 0)
+bones/4/rotation = Quaternion(-0.55677575, -0.058611058, -0.63990086, 0.5263958)
+bones/5/rotation = Quaternion(2.8979724e-08, -5.1282353e-08, -0.5065017, 0.862239)
+bones/7/rotation = Quaternion(-0.32166016, -0.33118233, 0.14885023, 0.87446934)
+bones/8/rotation = Quaternion(0.00033260658, 0.00033259165, -0.70588505, 0.7083264)
+bones/9/rotation = Quaternion(-0.61511785, 0.07874563, 0.614781, 0.4873125)
+bones/10/rotation = Quaternion(3.752451e-08, 5.602519e-08, 0.5292611, 0.84845906)
+bones/12/rotation = Quaternion(-0.32024372, 0.30694637, -0.23074996, 0.8660152)
+bones/13/rotation = Quaternion(0.0010332048, 0.0012169604, 0.7060342, 0.7081759)
+bones/15/rotation = Quaternion(0.99240136, 0.08312479, 0.0762162, 0.049202908)
+bones/16/rotation = Quaternion(0.29535782, 6.519412e-08, -2.0771934e-07, 0.95538676)
+bones/17/rotation = Quaternion(-0.569419, -0.20599157, 0.05935453, 0.7936034)
+bones/19/rotation = Quaternion(0.99503034, -0.03117147, 0.030731292, 0.08943507)
+bones/20/rotation = Quaternion(0.35224527, -6.2340675e-08, 2.446808e-07, 0.9359077)
+bones/21/rotation = Quaternion(-0.60068446, 0.113820985, -0.015310969, 0.7911943)
+bones/38/position = Vector3(0.3750048, 0.5643584, -0.04149888)
+bones/40/position = Vector3(-0.3678072, 0.5643584, 0.04301064)
 
 [node name="handslot_l" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="0" unique_id=1801387680]
-transform = Transform3D(2.5727146e-05, 0.26359218, 0.96463406, 0.99999946, -0.0009916126, 0.0002444673, 0.0010210669, 0.96463364, -0.263592, 0.36562693, 0.45792758, -0.013347938)
+transform = Transform3D(-9.660609e-06, 0.26286933, 0.96483153, 0.9999936, -0.0034019945, 0.00093703525, 0.0035287105, 0.96482545, -0.2628677, 0.36548075, 0.45536855, -0.012815438)
 
 [node name="handslot_r" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="1" unique_id=114764654]
-transform = Transform3D(3.3212356e-05, -0.15066521, -0.9885848, -0.9999997, -0.000728926, 7.7547564e-05, -0.0007324552, 0.9885846, -0.15066521, -0.35359603, 0.46103552, 0.07673228)
+transform = Transform3D(0.00073221314, -0.15299107, -0.98822725, -0.99999547, -0.0029795058, -0.00027961613, -0.0029017725, 0.9882232, -0.1529925, -0.35332575, 0.45857996, 0.07727821)
 
 [node name="head" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="2" unique_id=1552400342]
-transform = Transform3D(0.99972034, -1.4014482e-09, 0.023646828, 1.3934276e-09, 1, 3.5568742e-10, -0.023646828, -3.2263786e-10, 0.99972034, -3.0987815e-09, 0.88319904, 8.827137e-16)
+transform = Transform3D(0.99972034, -1.4014482e-09, 0.023646828, 1.3934276e-09, 1, 3.5568742e-10, -0.023646828, -3.2263786e-10, 0.99972034, -3.0987815e-09, 0.87729996, 8.827137e-16)
 
 [node name="chest" parent="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Mage/CharacterMesh/Rig/Skeleton3D" index="3" unique_id=682637587]
-transform = Transform3D(0.9962748, -5.1496194e-09, 0.08623545, 5.1304365e-09, 1, 4.4407827e-10, -0.08623545, 1.463736e-15, 0.9962748, -2.1021571e-09, 0.68966544, 5.994316e-16)
+transform = Transform3D(0.9962748, -5.1496194e-09, 0.08623545, 5.1304365e-09, 1, 4.4407827e-10, -0.08623545, 1.463736e-15, 0.9962748, -2.1021571e-09, 0.68376637, 5.994316e-16)
+
+[node name="Rain_Realish2" type="GPUParticles3D" parent="SubViewportContainer/SubViewport/World/Player/MovementComp" index="2" unique_id=509499326]
+transform = Transform3D(-1.07284414e-07, 0, 1, 0, 1, 0, -1, 0, -1.07284414e-07, 0, 10, 0)
+visible = false
+amount = 1000
+preprocess = 1.0
+randomness = 0.85
+visibility_aabb = AABB(-4, -12, -4, 8, 12, 8)
+trail_enabled = true
+trail_lifetime = 0.1
+process_material = ExtResource("1_6m4iw")
+draw_pass_1 = ExtResource("2_gidt0")
+
+[node name="Rain_Cartoon2" type="GPUParticles3D" parent="SubViewportContainer/SubViewport/World/Player/MovementComp" index="3" unique_id=1963173019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+visible = false
+amount = 700
+preprocess = 1.0
+randomness = 0.85
+visibility_aabb = AABB(-4, -12, -4, 8, 12, 8)
+trail_enabled = true
+trail_lifetime = 0.1
+process_material = ExtResource("21_2ifor")
+draw_pass_1 = SubResource("RibbonTrailMesh_gidt0")
 
 [node name="Camera3D" parent="SubViewportContainer/SubViewport/World/Player/CameraPivot" parent_id_path=PackedInt32Array(1652226877, 487482208) index="0" unique_id=1096391987]
 far = 550.0
@@ -1136,6 +1192,8 @@ directional_shadow_pancake_size = 400.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1195914966]
 environment = SubResource("Environment_igfsh")
 compositor = SubResource("Compositor_75b2y")
+
+[connection signal="body_entered" from="SubViewportContainer/SubViewport/World/KillZone" to="SubViewportContainer/SubViewport/World/KillZone" method="_on_body_entered"]
 
 [editable path="SubViewportContainer/SubViewport/World/Player"]
 [editable path="SubViewportContainer/SubViewport/World/Player/MovementComp/Visuals/Car"]

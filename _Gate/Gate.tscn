@@ -166,3 +166,15 @@ node_b = NodePath("../StaticBody3D")
 angular_limit/enable = true
 angular_limit/upper = 1.91986
 angular_limit/lower = -1.91986
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="." unique_id=1941688146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014648438, 1.234436, -0.03894043)
+size = Vector3(4.1469727, 2.4630127, 0.7512207)
+
+[node name="GPUParticlesCollisionBox3D2" type="GPUParticlesCollisionBox3D" parent="." unique_id=1044719518]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, -0.38848057, 2.6654124, -0.03894043)
+size = Vector3(3, 2.2671509, 0.7512207)
+
+[node name="GPUParticlesCollisionBox3D3" type="GPUParticlesCollisionBox3D" parent="." unique_id=1613490025]
+transform = Transform3D(0.7071067, 0.7071068, 0, -0.7071068, 0.7071067, 0, 0, 0, 1, 0.5406409, 2.6301882, -0.03894043)
+size = Vector3(3, 2.3842468, 0.7512207)

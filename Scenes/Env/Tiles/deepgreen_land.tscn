@@ -108,3 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6210313, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground2/StaticBody3D" unique_id=2074881910]
 transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 1.7053026e-13, 0, 1, 0, -0.5982028, 0)
 shape = SubResource("BoxShape3D_7pljv")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="." unique_id=619485643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51520884, 0)
+size = Vector3(10, 1.6, 10)

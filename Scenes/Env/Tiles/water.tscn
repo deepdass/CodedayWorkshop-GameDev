@@ -52,3 +52,7 @@ mesh = SubResource("BoxMesh_nwvws")
 
 [node name="GreenLand" parent="MeshInstance3D2" unique_id=1642437405 instance=ExtResource("1_y237u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7990607, 0)
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="MeshInstance3D2" unique_id=390383185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8872291, 0)
+size = Vector3(10, 2.385542, 10)
